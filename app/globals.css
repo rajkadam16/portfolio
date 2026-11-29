@@ -3,35 +3,78 @@
 /* =========================================================================
    THEME TOKENS
    ========================================================================= */
-@theme {
+:root,
+.dark {
   --color-bg: #0B0B0C;
   --color-fg: #EDEDED;
-  --color-muted: #8A8A8E;
+  --color-muted: #8E8E93;
   --color-accent: #C6FF3D;
-  --color-border: #1E1E1E;
-  --color-card: #111112;
+  --color-accent-fg: #0B0B0C;
+  --color-border: #1F1F23;
+  --color-border-strong: #2E2E34;
+  --color-card: #121214;
+  --color-card-hover: #18181B;
+  --color-grid: rgba(255, 255, 255, 0.035);
 
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
 }
 
-/* =========================================================================
-   BASE RESETS
-   ========================================================================= */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.light {
+  --color-bg: #F4F4EE;
+  --color-fg: #121213;
+  --color-muted: #5C5C57;
+  --color-accent: #436B00;
+  --color-accent-fg: #FFFFFF;
+  --color-border: #D9D9D2;
+  --color-border-strong: #BEBEB5;
+  --color-card: #EAEAE3;
+  --color-card-hover: #E1E1D9;
+  --color-grid: rgba(0, 0, 0, 0.045);
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "rlig" 1, "calt" 1;
+@theme {
+  --color-bg: var(--color-bg);
+  --color-fg: var(--color-fg);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-border: var(--color-border);
+  --color-card: var(--color-card);
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================================================
+   BASE LAYER (never unlayered, so Tailwind utilities keep precedence)
+   ========================================================================= */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
 html.has-custom-cursor,
@@ -39,7 +82,20 @@ html.has-custom-cursor * {
   cursor: none !important;
 }
 
-/* Lenis handles smooth scroll — disable native */
+@media (max-width: 767px), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-view {
+    display: none !important;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto !important;
+  }
+}
+
+/* Lenis smooth scroll */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -57,51 +113,31 @@ html.lenis body {
   overflow: hidden;
 }
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-  transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* =========================================================================
-   LIGHT THEME (AA accessible contrast)
-   ========================================================================= */
-.light {
-  --color-bg: #F5F5F0;
-  --color-fg: #141414;
-  --color-muted: #595954;
-  --color-accent: #466E00;
-  --color-border: #D8D8D2;
-  --color-card: #EAEAE4;
-}
-
 /* =========================================================================
    TYPOGRAPHY SCALE
    ========================================================================= */
 .text-hero {
-  font-size: clamp(3rem, 14vw, 12rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
+  font-size: clamp(3.25rem, 12.5vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   font-weight: 700;
   text-transform: uppercase;
   font-family: var(--font-display);
 }
 
 .text-section-title {
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
   font-weight: 700;
   text-transform: uppercase;
   font-family: var(--font-display);
 }
 
 .text-body-lg {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  line-height: 1.6;
+  font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
   font-family: var(--font-body);
 }
 
@@ -110,7 +146,6 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-muted);
 }
 
 .text-mono-sm {
@@ -118,38 +153,69 @@ body {
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-muted);
 }
 
 /* =========================================================================
-   GRID & LAYOUT
+   LAYOUT & EDITORIAL GRID
    ========================================================================= */
 .container-xl {
   max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 768px) {
   .container-xl {
-    padding: 0 3rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container-xl {
-    padding: 0 4rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
   }
 }
 
-/* =========================================================================
-   HAIRLINE DIVIDERS
-   ========================================================================= */
+.section-pad {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: 7.5rem;
+    padding-bottom: 7.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-pad {
+    padding-top: 9rem;
+    padding-bottom: 9rem;
+  }
+}
+
 .hairline {
   height: 1px;
   background: var(--color-border);
   width: 100%;
   transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle architectural 12-column grid background lines */
+.editorial-grid-bg {
+  background-image: linear-gradient(to right, var(--color-grid) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+}
+
+@media (min-width: 1024px) {
+  .editorial-grid-bg {
+    background-size: calc(100% / 12) 100%;
+  }
 }
 
 /* =========================================================================
@@ -160,8 +226,8 @@ body {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
 }
@@ -178,7 +244,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: var(--color-border-strong);
   border-radius: 3px;
 }
 
@@ -187,34 +253,7 @@ body {
 }
 
 /* =========================================================================
-   SELECTION & FOCUS
-   ========================================================================= */
-::selection {
-  background: var(--color-accent);
-  color: #000;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* =========================================================================
-   REDUCED MOTION
-   ========================================================================= */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* =========================================================================
-   UTILITY CLASSES
+   CUSTOM CURSOR & MAGNETIC
    ========================================================================= */
 .magnetic-wrap {
   display: inline-flex;
@@ -222,7 +261,6 @@ body {
   will-change: transform;
 }
 
-/* Custom cursor styles */
 .cursor-dot {
   width: 8px;
   height: 8px;
@@ -232,7 +270,7 @@ body {
   top: 0;
   left: 0;
   pointer-events: none;
-  z-index: 10000;
+  z-index: 10050;
   mix-blend-mode: difference;
   will-change: transform, opacity;
 }
@@ -246,51 +284,45 @@ body {
   top: 0;
   left: 0;
   pointer-events: none;
-  z-index: 10000;
+  z-index: 10050;
   mix-blend-mode: difference;
-  opacity: 0.5;
+  opacity: 0.55;
   will-change: transform, opacity;
 }
 
-/* View cursor bubble */
 .cursor-view {
   position: fixed;
   top: 0;
   left: 0;
   pointer-events: none;
-  z-index: 10001;
-  width: 80px;
-  height: 80px;
+  z-index: 10051;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   background: var(--color-accent);
-  color: #000;
+  color: var(--color-accent-fg);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   transform: scale(0);
   will-change: transform;
 }
 
 /* =========================================================================
-   SECTION SPACING
+   REDUCED MOTION
    ========================================================================= */
-.section-pad {
-  padding: 5rem 0;
-}
-
-@media (min-width: 768px) {
-  .section-pad {
-    padding: 7rem 0;
-  }
-}
-
-@media (min-width: 1280px) {
-  .section-pad {
-    padding: 9rem 0;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -63,15 +63,27 @@ export function CustomCursor() {
     let currentViewTarget: Element | null = null;
     let currentHoverTarget: Element | null = null;
 
+    const resetViewBubble = () => {
+      if (!currentViewTarget) return;
+      currentViewTarget = null;
+      gsap.to(view, { scale: 0, duration: 0.2, ease: "power2.in" });
+      gsap.to(dot, { opacity: 1, duration: 0.2 });
+      gsap.to(ring, { opacity: 0.55, duration: 0.2 });
+    };
+
     const onMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const viewEl = target.closest("[data-cursor-view]");
+      const inDialog = Boolean(target.closest("[role='dialog']"));
+      const viewEl = inDialog ? null : target.closest("[data-cursor-view]");
+
       if (viewEl && viewEl !== currentViewTarget) {
         currentViewTarget = viewEl;
         gsap.to(view, { scale: 1, duration: 0.3, ease: "back.out(1.5)" });
         gsap.to([dot, ring], { opacity: 0, duration: 0.2 });
+      } else if (!viewEl && currentViewTarget) {
+        resetViewBubble();
       }
 
       const hoverEl = target.closest("a, button, [role='button'], .magnetic-wrap");
@@ -85,15 +97,18 @@ export function CustomCursor() {
       const related = e.relatedTarget as HTMLElement | null;
 
       if (currentViewTarget && (!related || !currentViewTarget.contains(related))) {
-        currentViewTarget = null;
-        gsap.to(view, { scale: 0, duration: 0.2, ease: "power2.in" });
-        gsap.to(dot, { opacity: 1, duration: 0.2 });
-        gsap.to(ring, { opacity: 0.5, duration: 0.2 });
+        resetViewBubble();
       }
 
       if (currentHoverTarget && (!related || !currentHoverTarget.contains(related))) {
         currentHoverTarget = null;
-        gsap.to(ring, { scale: 1, opacity: 0.5, duration: 0.25, ease: "power2.out" });
+        gsap.to(ring, { scale: 1, opacity: 0.55, duration: 0.25, ease: "power2.out" });
+      }
+    };
+
+    const onClick = () => {
+      if (currentViewTarget) {
+        resetViewBubble();
       }
     };
 
@@ -125,6 +140,7 @@ export function CustomCursor() {
     window.addEventListener("mousemove", onMagMove, { passive: true });
     document.addEventListener("mouseover", onMouseOver, { passive: true });
     document.addEventListener("mouseout", onMouseOut, { passive: true });
+    document.addEventListener("click", onClick, { passive: true });
     document.addEventListener("mouseleave", onDocLeave);
     rafId = requestAnimationFrame(tick);
 
@@ -135,6 +151,7 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", onMagMove);
       document.removeEventListener("mouseover", onMouseOver);
       document.removeEventListener("mouseout", onMouseOut);
+      document.removeEventListener("click", onClick);
       document.removeEventListener("mouseleave", onDocLeave);
       document.documentElement.classList.remove("has-custom-cursor");
     };

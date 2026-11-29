@@ -221,9 +221,9 @@ export function Header() {
 
               <button
                 type="button"
-                className="p-2 relative z-[1002]"
-                onClick={() => setMenuOpen((prev) => !prev)}
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className="p-2 relative"
+                onClick={() => setMenuOpen(true)}
+                aria-label="Open menu"
                 aria-expanded={menuOpen}
               >
                 <div className="w-6 flex flex-col gap-1.5">
@@ -265,6 +265,22 @@ export function Header() {
           aria-modal="true"
           aria-label="Mobile navigation"
         >
+          {/* Dedicated Close button inside the mobile menu stacking context */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+            className="absolute top-4 right-5 p-2.5 rounded-full transition-colors hover:border-[var(--color-accent)]"
+            style={{
+              border: "1px solid var(--color-border-strong)",
+              color: "var(--color-fg)",
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+
           {navItems.map((item) => (
             <a
               key={item.name}

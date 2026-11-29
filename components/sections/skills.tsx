@@ -39,7 +39,7 @@ export function Skills() {
       if (marqueeTrack) {
         marqueeTween.current = gsap.to(marqueeTrack, {
           xPercent: -50,
-          duration: 28,
+          duration: 30,
           ease: "none",
           repeat: -1,
         });
@@ -53,25 +53,31 @@ export function Skills() {
     <section ref={sectionRef} id="skills" className="section-pad">
       <div className="container-xl">
         <div className="flex items-center gap-4 mb-12">
-          <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+          <span className="text-mono-sm" style={{ color: "var(--color-accent)" }}>
             004
           </span>
           <div className="hairline flex-1" />
           <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
-            CAPABILITIES
+            CAPABILITIES &amp; STACK
           </span>
         </div>
 
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 className="text-section-title">Capabilities</h2>
+          <p className="text-sm max-w-md" style={{ color: "var(--color-muted)" }}>
+            End-to-end web engineering from responsive front-end interfaces to scalable APIs and CMS architecture.
+          </p>
+        </div>
+
         {/* Accordion */}
-        <div>
+        <div className="border-t border-[var(--color-border)]">
           {skills.categories.map((cat, i) => {
             const isOpen = openIndex === i;
             const num = String(i + 1).padStart(2, "0");
             return (
               <div
                 key={cat.title}
-                className="skill-accordion-item"
-                style={{ borderBottom: "1px solid var(--color-border)" }}
+                className="skill-accordion-item border-b border-[var(--color-border)]"
               >
                 <button
                   type="button"
@@ -85,51 +91,66 @@ export function Skills() {
                       {`{${num}}`}
                     </span>
                     <span
-                      className="text-xl md:text-2xl font-semibold transition-colors group-hover:text-[var(--color-accent)]"
+                      className="text-xl md:text-3xl font-semibold transition-colors group-hover:text-[var(--color-accent)]"
                       style={{ fontFamily: "var(--font-display)", color: "var(--color-fg)" }}
                     >
                       {cat.title}
                     </span>
                   </div>
-                  <span
-                    className="text-2xl transition-transform duration-300"
-                    style={{
-                      color: "var(--color-muted)",
-                      transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                    }}
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
+                  <div className="flex items-center gap-4">
+                    <span
+                      className="text-mono-sm hidden sm:inline"
+                      style={{ color: "var(--color-muted)" }}
+                    >
+                      {cat.tags.length} TOOLS
+                    </span>
+                    <span
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-lg transition-all duration-300"
+                      style={{
+                        border: "1px solid var(--color-border-strong)",
+                        color: isOpen ? "var(--color-accent-fg)" : "var(--color-fg)",
+                        backgroundColor: isOpen ? "var(--color-accent)" : "transparent",
+                        transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
+                      }}
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </div>
                 </button>
 
                 <div
                   id={`skill-panel-${i}`}
                   role="region"
                   style={{
-                    maxHeight: isOpen ? "420px" : "0px",
+                    maxHeight: isOpen ? "460px" : "0px",
                     opacity: isOpen ? 1 : 0,
                     overflow: "hidden",
                     transition:
                       "max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease",
                   }}
                 >
-                  <div className="pb-6 md:pb-8 pl-10 md:pl-16 flex flex-wrap gap-3">
-                    {cat.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-4 py-2 rounded-full text-sm transition-colors hover:border-[var(--color-accent)]"
-                        style={{
-                          border: "1px solid var(--color-border)",
-                          color: "var(--color-fg)",
-                          fontFamily: "var(--font-mono)",
-                          fontSize: "0.75rem",
-                          letterSpacing: "0.05em",
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="pb-8 pl-10 md:pl-16 space-y-5">
+                    <p className="text-sm max-w-2xl" style={{ color: "var(--color-muted)" }}>
+                      {cat.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-2.5">
+                      {cat.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-4 py-2 rounded-full text-xs transition-colors hover:border-[var(--color-accent)]"
+                          style={{
+                            backgroundColor: "var(--color-card)",
+                            border: "1px solid var(--color-border-strong)",
+                            color: "var(--color-fg)",
+                            fontFamily: "var(--font-mono)",
+                            letterSpacing: "0.05em",
+                          }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -140,12 +161,11 @@ export function Skills() {
         {/* Seamless infinite marquee */}
         <div
           ref={marqueeRef}
-          className="mt-16 overflow-hidden py-6"
-          style={{ borderTop: "1px solid var(--color-border)" }}
+          className="mt-16 overflow-hidden py-7 border-y border-[var(--color-border)]"
           aria-hidden="true"
           onMouseEnter={() => {
             if (marqueeTween.current) {
-              gsap.to(marqueeTween.current, { timeScale: 0.25, duration: 0.4 });
+              gsap.to(marqueeTween.current, { timeScale: 0.2, duration: 0.4 });
             }
           }}
           onMouseLeave={() => {
@@ -156,19 +176,25 @@ export function Skills() {
         >
           <div className="marquee-track flex w-max">
             {[0, 1].map((dup) => (
-              <div key={dup} className="flex gap-8 pr-8 whitespace-nowrap flex-shrink-0">
+              <div key={dup} className="flex items-center gap-8 pr-8 whitespace-nowrap flex-shrink-0">
                 {skills.all.map((name, i) => (
-                  <span
-                    key={`${dup}-${i}`}
-                    className="text-2xl md:text-4xl font-bold uppercase flex-shrink-0"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      WebkitTextStroke: "1px var(--color-border)",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    {name}
-                  </span>
+                  <div key={`${dup}-${i}`} className="flex items-center gap-8">
+                    <span
+                      className="text-2xl md:text-4xl font-bold uppercase flex-shrink-0"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        color: i % 3 === 0 ? "var(--color-fg)" : "transparent",
+                        WebkitTextStroke:
+                          i % 3 === 0 ? "none" : "1px var(--color-border-strong)",
+                      }}
+                    >
+                      {name}
+                    </span>
+                    <span
+                      className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: "var(--color-accent)" }}
+                    />
+                  </div>
                 ))}
               </div>
             ))}

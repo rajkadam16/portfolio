@@ -36,7 +36,7 @@ export function Experience() {
     <section ref={sectionRef} id="experience" className="section-pad">
       <div className="container-xl">
         <div className="flex items-center gap-4 mb-12">
-          <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+          <span className="text-mono-sm" style={{ color: "var(--color-accent)" }}>
             005
           </span>
           <div className="hairline flex-1" />
@@ -45,12 +45,18 @@ export function Experience() {
           </span>
         </div>
 
-        <div className="overflow-hidden">
-          {experience.map((exp) => (
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 className="text-section-title">Experience</h2>
+          <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+            {experience.length} ROLES / PRODUCTION ENGINEERING
+          </span>
+        </div>
+
+        <div className="border-t border-[var(--color-border)] overflow-hidden">
+          {experience.map((exp, idx) => (
             <div
               key={exp.id}
-              className="exp-row group relative"
-              style={{ borderBottom: "1px solid var(--color-border)" }}
+              className="exp-row group relative border-b border-[var(--color-border)] transition-colors duration-300 hover:bg-[var(--color-card)]"
             >
               {/* Hover accent line drawing across */}
               <div
@@ -58,57 +64,80 @@ export function Experience() {
                 style={{ backgroundColor: "var(--color-accent)" }}
               />
 
-              <div className="py-8 md:py-10 transition-transform duration-300 ease-out group-hover:translate-x-2 md:group-hover:translate-x-4">
-                <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8 mb-4">
-                  <span
-                    className="text-mono-sm flex-shrink-0"
-                    style={{ color: "var(--color-muted)", minWidth: "180px" }}
-                  >
-                    {exp.duration}
-                  </span>
-                  <div>
-                    <h3
-                      className="text-xl md:text-2xl font-semibold mb-1 group-hover:text-[var(--color-accent)] transition-colors"
-                      style={{ fontFamily: "var(--font-display)", color: "var(--color-fg)" }}
-                    >
-                      {exp.position}
-                    </h3>
-                    <span className="text-mono" style={{ color: "var(--color-muted)" }}>
-                      {exp.company} — {exp.location}
+              <div className="py-8 md:py-10 px-2 md:px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 transition-transform duration-300 ease-out group-hover:translate-x-2">
+                {/* Index & Dates */}
+                <div className="lg:col-span-4 flex flex-col justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-mono-sm" style={{ color: "var(--color-accent)" }}>
+                      [{String(idx + 1).padStart(2, "0")}]
+                    </span>
+                    <span className="text-mono-sm" style={{ color: "var(--color-fg)" }}>
+                      {exp.duration}
                     </span>
                   </div>
+                  <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+                    {exp.location}
+                  </span>
                 </div>
 
-                <ul className="space-y-2 md:pl-[212px]">
-                  {exp.description.map((item, j) => (
-                    <li
-                      key={j}
-                      className="flex items-start gap-3 text-sm"
-                      style={{ color: "var(--color-muted)" }}
-                    >
-                      <span
-                        style={{ color: "var(--color-accent)", marginTop: "0.25rem", flexShrink: 0 }}
+                {/* Role, Company, Bullets & Stack */}
+                <div className="lg:col-span-8">
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                      <h3
+                        className="text-xl md:text-2xl font-semibold mb-1 group-hover:text-[var(--color-accent)] transition-colors"
+                        style={{ fontFamily: "var(--font-display)", color: "var(--color-fg)" }}
                       >
-                        ▹
+                        {exp.position}
+                      </h3>
+                      <span className="text-mono" style={{ color: "var(--color-muted)" }}>
+                        {exp.company}
                       </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-2 mt-4 md:pl-[212px]">
-                  {exp.technologies.map((tech) => (
+                    </div>
                     <span
-                      key={tech}
-                      className="text-mono-sm px-3 py-1 rounded-full"
-                      style={{
-                        border: "1px solid var(--color-border)",
-                        color: "var(--color-muted)",
-                      }}
+                      className="text-mono-sm opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline"
+                      style={{ color: "var(--color-accent)" }}
+                      aria-hidden="true"
                     >
-                      {tech}
+                      →
                     </span>
-                  ))}
+                  </div>
+
+                  <ul className="space-y-2.5 mb-5">
+                    {exp.description.map((item, j) => (
+                      <li
+                        key={j}
+                        className="flex items-start gap-3 text-sm leading-relaxed"
+                        style={{ color: "var(--color-muted)" }}
+                      >
+                        <span
+                          style={{
+                            color: "var(--color-accent)",
+                            marginTop: "0.2rem",
+                            flexShrink: 0,
+                          }}
+                        >
+                          ▹
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-mono-sm px-3 py-1 rounded-full"
+                        style={{
+                          border: "1px solid var(--color-border-strong)",
+                          color: "var(--color-fg)",
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

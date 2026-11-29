@@ -18,7 +18,7 @@ export function Education() {
       gsap.from(".edu-item", {
         y: 30,
         opacity: 0,
-        stagger: 0.1,
+        stagger: 0.08,
         duration: 0.8,
         ease: "power3.out",
         scrollTrigger: {
@@ -36,12 +36,12 @@ export function Education() {
     <section ref={sectionRef} id="education" className="section-pad">
       <div className="container-xl">
         <div className="flex items-center gap-4 mb-12">
-          <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+          <span className="text-mono-sm" style={{ color: "var(--color-accent)" }}>
             007
           </span>
           <div className="hairline flex-1" />
           <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
-            EDUCATION & CREDENTIALS
+            EDUCATION &amp; CREDENTIALS
           </span>
         </div>
 
@@ -52,22 +52,23 @@ export function Education() {
               className="text-mono mb-8"
               style={{ color: "var(--color-accent)", fontSize: "0.875rem" }}
             >
-              EDUCATION
+              EDU / ACADEMIC
             </h3>
 
             <div className="space-y-6">
-              {education.map((edu) => (
+              {education.map((edu, idx) => (
                 <div
                   key={edu.id}
-                  className="edu-item"
-                  style={{
-                    borderLeft: "1px solid var(--color-border)",
-                    paddingLeft: "1.5rem",
-                  }}
+                  className="edu-item pl-6 border-l border-[var(--color-border-strong)]"
                 >
-                  <span className="text-mono-sm block mb-1" style={{ color: "var(--color-muted)" }}>
-                    {edu.duration}
-                  </span>
+                  <div className="flex items-center gap-3 mb-1">
+                    <span className="text-mono-sm" style={{ color: "var(--color-accent)" }}>
+                      0{idx + 1}
+                    </span>
+                    <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+                      {edu.duration}
+                    </span>
+                  </div>
                   <h4
                     className="text-lg font-semibold mb-1"
                     style={{ fontFamily: "var(--font-display)", color: "var(--color-fg)" }}
@@ -90,14 +91,18 @@ export function Education() {
               className="text-mono mt-12 mb-6"
               style={{ color: "var(--color-accent)", fontSize: "0.875rem" }}
             >
-              ACHIEVEMENTS
+              HONORS / ACHIEVEMENTS
             </h3>
             <ul className="space-y-3">
               {achievements.map((a, i) => (
                 <li
                   key={i}
-                  className="edu-item flex items-start gap-3 text-sm"
-                  style={{ color: "var(--color-muted)" }}
+                  className="edu-item flex items-start gap-3 text-sm p-3.5 rounded-sm"
+                  style={{
+                    color: "var(--color-fg)",
+                    backgroundColor: "var(--color-card)",
+                    border: "1px solid var(--color-border)",
+                  }}
                 >
                   <span style={{ color: "var(--color-accent)", marginTop: "0.125rem" }}>◆</span>
                   <span>{a}</span>
@@ -112,34 +117,41 @@ export function Education() {
               className="text-mono mb-8"
               style={{ color: "var(--color-accent)", fontSize: "0.875rem" }}
             >
-              CERTIFICATIONS
+              CERT / VERIFIED CREDENTIALS
             </h3>
 
-            <div className="space-y-6">
-              {certifications.map((cert) => (
+            <div className="border-t border-[var(--color-border)]">
+              {certifications.map((cert, idx) => (
                 <a
                   key={cert.id}
                   href={cert.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="edu-item block group pl-6 border-l border-[var(--color-border)] hover:border-[var(--color-accent)] transition-colors duration-300"
+                  className="edu-item flex items-center justify-between gap-4 py-5 px-3 border-b border-[var(--color-border)] group hover:bg-[var(--color-card)] transition-colors duration-300"
                 >
-                  <span className="text-mono-sm block mb-1" style={{ color: "var(--color-muted)" }}>
-                    {cert.date} — {cert.issuer}
-                  </span>
-                  <h4
-                    className="text-base font-medium group-hover:text-[var(--color-accent)] transition-colors"
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "0.875rem",
-                      color: "var(--color-fg)",
-                    }}
+                  <div>
+                    <div className="flex items-center gap-3 mb-1.5">
+                      <span className="text-mono-sm" style={{ color: "var(--color-accent)" }}>
+                        [{String(idx + 1).padStart(2, "0")}]
+                      </span>
+                      <span className="text-mono-sm" style={{ color: "var(--color-muted)" }}>
+                        {cert.date} — {cert.issuer}
+                      </span>
+                    </div>
+                    <h4
+                      className="text-sm md:text-base font-medium group-hover:text-[var(--color-accent)] transition-colors"
+                      style={{ fontFamily: "var(--font-mono)", color: "var(--color-fg)" }}
+                    >
+                      {cert.name}
+                    </h4>
+                  </div>
+                  <span
+                    className="text-mono-sm flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    style={{ color: "var(--color-accent)" }}
+                    aria-hidden="true"
                   >
-                    {cert.name}
-                    <span className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      ↗
-                    </span>
-                  </h4>
+                    ↗
+                  </span>
                 </a>
               ))}
             </div>
